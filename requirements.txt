@@ -1,0 +1,4 @@
+uvicorn==0.48.0
+FastAPI==0.136.3
+SQLAlchemy==2.0.50
+Pydantic==2.13.4
