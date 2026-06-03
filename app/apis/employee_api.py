@@ -1,8 +1,11 @@
 from fastapi import APIRouter
 
 from app.schemas import employee_schemas
-from app.schemas.employee_schemas import EmployeeCreate, EmployeeResponse, EmployeeUpdate
-
+from app.schemas.employee_schemas import (
+    EmployeeCreate,
+    EmployeeResponse,
+    EmployeeUpdate,
+)
 
 router = APIRouter()
 

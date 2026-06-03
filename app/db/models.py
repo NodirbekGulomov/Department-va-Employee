@@ -21,7 +21,7 @@ class Employee(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     full_name: Mapped[str]
     position: Mapped[str]
-    salary = Mapped[Numeric]
+    salary = Mapped[Numeric] = mapped_column(Numeric(precision=11, scale=2))
     department_id: Mapped[int] = mapped_column(
         ForeignKey("departments.id"), unique=True
     )
