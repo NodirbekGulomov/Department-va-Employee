@@ -2,7 +2,6 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.dependencies.db_dependency import get_db
-from app.schemas import employee_schemas
 from app.schemas.employee_schemas import (
     EmployeeCreate,
     EmployeeResponse,
