@@ -8,32 +8,33 @@ from app.schemas.employee_schemas import (
     EmployeeResponse,
     EmployeeUpdate,
 )
+from app.services import employee_service
 
 router = APIRouter()
 
 
 @router.post("/employee", response_model=EmployeeResponse)
 def create_employee(data: EmployeeCreate, db: Session = Depends(get_db)):
-    return employee_schemas.create(db, data)
+    return employee_service.create(db, data)
 
 
 @router.get("/employees", response_model=list[EmployeeResponse])
 def get_all_employees(db: Session = Depends(get_db)):
-    return employee_schemas.get_all(db)
+    return employee_service.get_all(db)
 
 
 @router.get("/employees/{id}", response_model=EmployeeResponse)
-def get_department(employee_id: int, db: Session = Depends(get_db)):
-    return employee_schemas.get(db, employee_id)
+def get_employee(employee_id: int, db: Session = Depends(get_db)):
+    return employee_service.get(db, employee_id)
 
 
-@router.put("/employees/{id}", response_model=EmployeeResponse)
-def update_department(
+@router.patch("/employees/{id}", response_model=EmployeeResponse)
+def update_employee(
     employee_id: int, data: EmployeeUpdate, db: Session = Depends(get_db)
 ):
-    return employee_schemas.update(db, employee_id, data)
+    return employee_service.update(db, employee_id, data)
 
 
 @router.delete("/employees/{id}", status_code=204)
-def delete(employee_id: int, db: Session = Depends(get_db)):
-    return employee_schemas.delete(db, employee_id)
+def delete_employee(employee_id: int, db: Session = Depends(get_db)):
+    return employee_service.delete(db, employee_id)

@@ -14,6 +14,6 @@ class DepartmentUpdate(BaseModel):
 class DepartmentResponse(BaseModel):
     id: int
     name: str
-    employees = list[EmployeeResponse]
+    employees: list[EmployeeResponse] = []
 
     model_config = {"from_attributes": True}

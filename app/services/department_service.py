@@ -15,7 +15,7 @@ def create(db: Session, data: DepartmentCreate):
 
 def get_all(db: Session):
     stmt = select(Department)
-    return db.execute(stmt).scalars
+    return db.execute(stmt).scalars()
 
 
 def get(db: Session, department_id: int):
@@ -36,6 +36,7 @@ def update(db: Session, department_id: int, data: DepartmentUpdate):
         department.name = data.name
 
     db.commit()
+    return department
 
 
 def delete(db: Session, department_id: int):

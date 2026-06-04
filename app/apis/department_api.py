@@ -35,5 +35,5 @@ def update_department(
 
 
 @router.delete("/departments/{id}", status_code=204)
-def delete(department_id: int, db: Session = Depends(get_db)):
+def delete_department(department_id: int, db: Session = Depends(get_db)):
     return department_service.delete(db, department_id)

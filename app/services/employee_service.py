@@ -15,7 +15,7 @@ def create(db: Session, data: EmployeeCreate):
 
 def get_all(db: Session):
     stmt = select(Employee)
-    return db.execute(stmt).scalars
+    return db.execute(stmt).scalars()
 
 
 def get(db: Session, employee_id: int):
@@ -32,10 +32,21 @@ def update(db: Session, employee_id: int, data: EmployeeUpdate):
             status_code=404, detail=f"Employee with id[{employee_id}] is not found!"
         )
 
-    if data.name:
-        employee.name = data.name
+    if data.full_name:
+        employee.full_name = data.full_name
+
+    if data.position:
+        employee.position = data.position
+    
+    if data.salary:
+        employee.salary = data.salary
+
+    if data.full_name:
+        employee.department_id = data.department_id
 
     db.commit()
+    
+    return employee
 
 
 def delete(db: Session, employee_id: int):
