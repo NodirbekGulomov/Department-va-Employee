@@ -22,8 +22,6 @@ class Employee(Base):
     full_name: Mapped[str]
     position: Mapped[str]
     salary: Mapped[Numeric] = mapped_column(Numeric(precision=11, scale=2))
-    department_id: Mapped[int] = mapped_column(
-        ForeignKey("departments.id")
-    )
+    department_id: Mapped[int] = mapped_column(ForeignKey("departments.id"))
 
     department: Mapped["Department"] = relationship(back_populates="employees")

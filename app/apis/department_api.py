@@ -9,7 +9,7 @@ from app.schemas.department_schemas import (
 )
 from app.services import department_service
 
-router = APIRouter()
+router = APIRouter(tags=["Departments"])
 
 
 @router.post("/departments", response_model=DepartmentResponse)

@@ -10,7 +10,7 @@ from app.schemas.employee_schemas import (
 )
 from app.services import employee_service
 
-router = APIRouter()
+router = APIRouter(tags=["Employees"])
 
 
 @router.post("/employee", response_model=EmployeeResponse)

@@ -37,7 +37,7 @@ def update(db: Session, employee_id: int, data: EmployeeUpdate):
 
     if data.position:
         employee.position = data.position
-    
+
     if data.salary:
         employee.salary = data.salary
 
@@ -45,7 +45,7 @@ def update(db: Session, employee_id: int, data: EmployeeUpdate):
         employee.department_id = data.department_id
 
     db.commit()
-    
+
     return employee
 
 
