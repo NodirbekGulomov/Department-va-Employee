@@ -1,21 +1,51 @@
+from fastapi import HTTPException
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.db.models import Employee
 from app.schemas.employee_schemas import EmployeeCreate, EmployeeUpdate
 
 
-def create(data: EmployeeCreate):
-    pass
+def create(db: Session, data: EmployeeCreate):
+    employee = Employee(**data.model_dump())
+    db.add(employee)
+    db.commit()
+    return employee
 
 
-def get_all():
-    pass
+def get_all(db: Session):
+    stmt = select(Employee)
+    return db.execute(stmt).scalars
 
 
-def get(department_id: int):
-    pass
+def get(db: Session, employee_id: int):
+    stmt = select(Employee).where(Employee.id == employee_id)
+    return db.execute(stmt).scalar_one_or_none()
 
 
-def update(department_id: int, data: EmployeeUpdate):
-    pass
+def update(db: Session, employee_id: int, data: EmployeeUpdate):
+    stmt = select(Employee).where(Employee.id == employee_id)
+    employee = db.execute(stmt).scalar_one_or_none()
+
+    if employee is None:
+        raise HTTPException(
+            status_code=404, detail=f"Employee with id[{employee_id}] is not found!"
+        )
+
+    if data.name:
+        employee.name = data.name
+
+    db.commit()
 
 
-def delete(department_id: int):
-    pass
+def delete(db: Session, employee_id: int):
+    stmt = select(Employee).where(Employee.id == employee_id)
+    employee = db.execute(stmt).scalar_one_or_none()
+
+    if employee is None:
+        raise HTTPException(
+            status_code=404, detail=f"Employee with id[{employee_id}] is not found!"
+        )
+
+    db.delete(employee)
+    db.commit()

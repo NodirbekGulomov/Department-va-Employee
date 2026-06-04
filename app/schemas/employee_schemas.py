@@ -23,3 +23,5 @@ class EmployeeResponse(BaseModel):
     position: str
     salary: Decimal
     department_id: int
+
+    model_config = {"from_attributes": True}
